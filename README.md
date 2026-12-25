@@ -1,1 +1,8 @@
-# react-admin-dashboard
+# react-adminpro-dashboard
+
+\--------------------------------------------------------------------
+
+
+
+React + TypeScript + Vite + Tailwindcss
+

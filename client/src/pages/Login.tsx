@@ -23,7 +23,7 @@ export default function Login() {
     const loginSuccess = login(email, password);
 
     if (loginSuccess) {
-      navigate("/", { replace: true });
+      navigate("/dashboard", { replace: true });
     } else {
       setError("Invalid Email or Password. Please try again later.");
     }

@@ -1,3 +1,4 @@
+import { useNavigate, NavLink } from "react-router-dom";
 import {
   FileText,
   HelpCircle,
@@ -6,14 +7,19 @@ import {
   Settings,
   Users,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+
+// Auth
 import { useAuth } from "../hooks/useAuth";
 
 const menuItems = [
-  { label: "Dashboard", icon: LayoutDashboard, active: true },
-  { label: "Users", icon: Users, active: false },
-  { label: "Reports", icon: FileText, active: false },
-  { label: "Settings", icon: Settings, active: false },
+  {
+    name: "Dashboard",
+    icon: LayoutDashboard,
+    path: "/dashboard",
+  },
+  { name: "Users", icon: Users, path: "/users" },
+  { name: "Reports", icon: FileText, path: "/reports" },
+  { name: "Settings", icon: Settings, path: "/settings" },
 ];
 
 export default function SideBar() {
@@ -34,26 +40,30 @@ export default function SideBar() {
       <p className="mb-3 text-xs uppercase text-slate-400">Main Menu</p>
 
       <nav className="flex flex-col gap-2">
-        {menuItems.map(({ label, icon: Icon, active }) => (
-          <button
-            key={label}
-            className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm ${active ? "bg-blue-600 text-white" : "text-slate-300 hover:bg-slate-800"}`}
+        {menuItems.map(({ name, icon: Icon, path }) => (
+          <NavLink
+            key={name}
+            to={path}
+            end={path === "/"}
+            className={({ isActive }) =>
+              `flex items-center gap-3 rounded-lg px-4 py-3 transition ${isActive ? "bg-blue-600 text-white" : "text-slate-300 hover:bg-slate-800 hover:text-white"}`
+            }
           >
-            <Icon size={19} />
-            {label}
-          </button>
+            <Icon size={20} />
+            {name}
+          </NavLink>
         ))}
       </nav>
 
       <div className="mt-auto flex flex-col gap-3">
-        <button className="flex items-center gap-3 px-4 py-2 text-sm text-slate-300">
-          <HelpCircle size={18} />
+        <button className="flex w-full items-center cursor-pointer gap-3 rounded-lg px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+          <HelpCircle size={20} />
           Help Center
         </button>
 
         <button
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white"
+          className="flex w-full items-center cursor-pointer gap-3 rounded-lg px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white"
         >
           <LogOut size={20} />
           Logout

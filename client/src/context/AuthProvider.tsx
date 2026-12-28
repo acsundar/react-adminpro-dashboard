@@ -16,6 +16,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return true;
     }
 
+    setIsAuthenticated(false);
     return false;
   };
 
